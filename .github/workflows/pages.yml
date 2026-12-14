@@ -15,7 +15,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: mkdir -p site && unzip -q bevyo-deploy.zip -d site
+      - run: python3 -c "import zipfile,pathlib; z=zipfile.ZipFile('bevyo-deploy.zip'); [((p:=pathlib.Path('site')/n.replace('\\\\','/')).parent.mkdir(parents=True,exist_ok=True), p.write_bytes(z.read(n))) for n in z.namelist() if not n.endswith(('/','\\\\'))]"
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
